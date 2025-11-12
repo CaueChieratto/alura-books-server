@@ -11,7 +11,7 @@ Este é um servidor de API Node.js de exemplo para o projeto Alura Books. Ele fo
 
 1.  Clone o repositório:
     ```bash
-    git clone [URL-DO-SEU-REPOSITORIO]
+    git clone https://github.com/CaueChieratto/alura-books-server
     ```
 2.  Instale as dependências:
     ```bash
