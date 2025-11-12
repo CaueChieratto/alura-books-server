@@ -1,53 +1,61 @@
-# 📘 Node.js: API de Livros com Express
+# Alura Books Server
 
-Projeto desenvolvido durante o curso da Alura com o objetivo de construir uma API RESTful utilizando Node.js e Express, simulando o backend da aplicação Alura Books. A aplicação utiliza um arquivo `.json` como armazenamento de dados, manipulando requisições HTTP para operações de CRUD em uma coleção de livros.
+Este é um servidor de API Node.js de exemplo para o projeto Alura Books. Ele fornece endpoints para gerenciar livros e uma lista de favoritos.
 
-## 🔧 Funcionalidades
+## Tecnologias Utilizadas
 
-- Listagem de todos os livros
-- Busca de um livro por ID
-- Criação de um novo livro
-- Atualização parcial de um livro
-- Remoção de um livro por ID
+- Node.js
+- Express
 
-## 📁 Estrutura do Projeto
+## Como Executar
 
-```
-alura-books/
-├── index.js                 # Inicializa o servidor e define o endpoint principal
-├── livros.json              # Base de dados simulada (formato JSON)
-├── package.json             # Metadados e dependências do projeto
-├── rotas/
-│   └── livro.js             # Define as rotas relacionadas aos livros
-├── controladores/
-│   └── livros.js            # Controladores responsáveis pelas regras de negócio
-├── servicos/
-│   └── livros.js            # Camada de serviços para leitura e escrita no arquivo JSON
-```
+1.  Clone o repositório:
+    ```bash
+    git clone [URL-DO-SEU-REPOSITORIO]
+    ```
+2.  Instale as dependências:
+    ```bash
+    npm install
+    ```
+3.  Inicie o servidor (com `nodemon` para auto-reload):
+    ```bash
+    npm run dev
+    ```
+    O servidor estará disponível em `http://localhost:8000`.
 
-## ✔️ Tecnologias Utilizadas
+## Rotas da API
 
-- **Node.js**
-- **Express 5**
-- **nodemon**
-- **fs** (File System)
-- **Postman** (para testar requisições HTTP)
-- API RESTful
+### Livros (`/livros`)
 
-## 📚 Curso Concluído
+- `GET /livros`
+  Retorna uma lista de todos os livros disponíveis.
 
-### 📘 Node.js: continue seu projeto full stack criando uma API com Express
+- `GET /livros/:id`
+  Retorna um único livro com base no `id`.
 
-**Duração:** 8 horas  
-**Período:** 02/08/2025  
-🔗 [Certificado](https://cursos.alura.com.br/certificate/5aefc73b-6907-4474-bb94-3392aa105551)
+- `POST /livros`
+  Adiciona um novo livro ao catálogo. Requer um corpo (body) JSON:
 
-**Tópicos abordados:**
+  ```json
+  {
+    "id": "4",
+    "nome": "O Hobbit"
+  }
+  ```
 
-- Iniciando o 1º projeto
-- Criando as primeiras rotas
-- JSON para armazenar dados
-- Parâmetros nas requisições
-- Lidando com erros
+- `PATCH /livros/:id`
+  Modifica um livro existente com base no `id`. Requer um corpo (body) JSON com os campos a serem alterados.
 
----
+- `DELETE /livros/:id`
+  Remove um livro do catálogo com base no `id`.
+
+### Favoritos (`/favoritos`)
+
+- `GET /favoritos`
+  Retorna uma lista de todos os livros marcados como favoritos.
+
+- `POST /favoritos/:id`
+  Adiciona um livro à lista de favoritos usando o `id` do livro.
+
+- `DELETE /favoritos/:id`
+  Remove um livro da lista de favoritos usando o `id` do livro.
